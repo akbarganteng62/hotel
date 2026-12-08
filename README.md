@@ -18,7 +18,7 @@ Laravel 13, PHP 8.3+, MySQL, Blade, Tailwind CSS (CDN)
 PHP 8.3+, Composer, MySQL (misalnya lewat Laragon), Git
 
 ## Instalasi
-1. `git clone https://github.com/USERNAME/reservasi-hotel.git`
+1. `git clone https://github.com/akbarganteng62/hotel.git`
 2. `cd reservasi-hotel`
 3. `composer install`
 4. `copy .env.example .env` lalu `php artisan key:generate`
