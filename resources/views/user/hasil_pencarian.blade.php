@@ -53,8 +53,18 @@
             </div>
 
             @forelse($kamarTersedia as $kmr)
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col md:flex-row justify-between gap-6">
-                <div class="flex-1">
+                      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col md:flex-row">
+                        <div class="md:w-64 h-48 md:h-auto shrink-0 bg-slate-200 relative">
+                            @if($kmr->tipeKamar->fotoKamar->isNotEmpty())
+                                <img src="{{ asset($kmr->tipeKamar->fotoKamar->first()->path_foto) }}"
+                                    alt="{{ $kmr->tipeKamar->nama_tipe }}"
+                                    class="w-full h-full object-cover absolute inset-0">
+                            @else
+                                <div class="w-full h-full flex items-center justify-center text-slate-400 text-sm">Foto {{ $kmr->tipeKamar->nama_tipe }}</div>
+                            @endif
+                        </div>
+                        <div class="flex-1 p-6 flex flex-col md:flex-row justify-between gap-6">
+                        <div class="flex-1">
                     <div class="flex items-center space-x-2 text-xs">
                         <span class="bg-amber-100 text-amber-800 font-semibold px-2.5 py-0.5 rounded">Kamar {{ $kmr->nomor_kamar }} • Lantai {{ $kmr->lantai }}</span>
                         <span class="text-slate-500">Maks {{ $kmr->tipeKamar->kapasitas }} tamu</span>
@@ -84,6 +94,7 @@
                             Pesan Sekarang
                         </a>
                     </div>
+                 </div>
                 </div>
             </div>
             @empty

@@ -97,12 +97,21 @@
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         @foreach($layanan as $srv)
-        <div class="bg-white p-6 rounded-2xl border border-slate-200">
-            <span class="text-xs uppercase font-bold text-nusantara bg-emerald-50 px-2.5 py-1 rounded">{{ str_replace('_', '-', $srv->jenis) }}</span>
-            <h3 class="font-bold text-slate-900 mt-3">{{ $srv->nama_layanan }}</h3>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center text-sm">
-                <span class="text-slate-400 text-xs">TARIF</span>
-                <span class="font-bold text-nusantara">Rp{{ number_format($srv->harga, 0, ',', '.') }} / {{ $srv->satuan }}</span>
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="h-40 bg-slate-200">
+                @if($srv->foto)
+                    <img src="{{ asset($srv->foto) }}" alt="{{ $srv->nama_layanan }}" class="w-full h-full object-cover">
+                @else
+                    <div class="w-full h-full flex items-center justify-center text-slate-400 text-sm">Foto layanan</div>
+                @endif
+            </div>
+            <div class="p-6">
+                <span class="text-xs uppercase font-bold text-nusantara bg-emerald-50 px-2.5 py-1 rounded">{{ str_replace('_', '-', $srv->jenis) }}</span>
+                <h3 class="font-bold text-slate-900 mt-3">{{ $srv->nama_layanan }}</h3>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center text-sm">
+                    <span class="text-slate-400 text-xs">TARIF</span>
+                    <span class="font-bold text-nusantara">Rp{{ number_format($srv->harga, 0, ',', '.') }} / {{ $srv->satuan }}</span>
+                </div>
             </div>
         </div>
         @endforeach

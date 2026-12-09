@@ -23,24 +23,68 @@ use Illuminate\Support\Facades\DB;
  */
 class AdminController extends Controller
 {
-    // Layar A1: Dashboard Operasional (F-19)
+        // Layar A1: Dashboard Operasional (F-19)
     public function dashboard(AggregateReportService $reportService)
     {
+        $sekarang = Carbon::now('Asia/Jakarta');
+        $statusPendapatan = ['terkonfirmasi', 'check_in', 'check_out'];
+
         $ringkasan = $reportService->aggregateData();
-        $reservasiHariIni = Reservasi::whereDate('created_at', Carbon::today('Asia/Jakarta'))->count();
+
+        // Kartu 1: reservasi masuk hari ini dibanding kemarin
+        $reservasiHariIni = Reservasi::whereDate('created_at', $sekarang->toDateString())->count();
+        $reservasiKemarin = Reservasi::whereDate('created_at', $sekarang->copy()->subDay()->toDateString())->count();
+        $selisihKemarin = $reservasiKemarin > 0
+            ? round((($reservasiHariIni - $reservasiKemarin) / $reservasiKemarin) * 100)
+            : null;
+
+        // Kartu 2: kamar yang masih tersedia
+        $kamarTersedia = Kamar::where('status', 'tersedia')->count();
+
+        // Kartu 4: target pendapatan bulanan (ubah angkanya sesuai target hotel)
+        $targetBulanan = 50000000;
+        $persenTarget = round(($ringkasan['pendapatan_tervalidasi'] / $targetBulanan) * 100, 1);
+
+        // Grafik pendapatan 6 bulan terakhir (bulan ini = bulan berjalan)
+        $grafik = [];
+        for ($i = 5; $i >= 0; $i--) {
+            $bulan = $sekarang->copy()->startOfMonth()->subMonthsNoOverflow($i);
+            $total = Reservasi::whereIn('status', $statusPendapatan)
+                ->whereBetween('created_at', [$bulan->copy()->startOfMonth(), $bulan->copy()->endOfMonth()])
+                ->sum('total_harga');
+            $grafik[] = [
+                'label' => $bulan->locale('id')->translatedFormat('M'),
+                'total' => (float) $total,
+                'berjalan' => $i === 0,
+            ];
+        }
+        $grafikMax = max(1, max(array_column($grafik, 'total')));
+        $rataRataBulanan = array_sum(array_column($grafik, 'total')) / count($grafik);
+        $rentangGrafik = $sekarang->copy()->startOfMonth()->subMonthsNoOverflow(5)->locale('id')->translatedFormat('M')
+            . ' - ' . $sekarang->locale('id')->translatedFormat('M Y');
+
+        // Donat status reservasi
+        $statusCount = Reservasi::select('status', DB::raw('count(*) as total'))
+            ->groupBy('status')
+            ->pluck('total', 'status');
+        $totalReservasi = $statusCount->sum();
+
         $antreanVerifikasi = Pembayaran::with(['reservasi.pengguna', 'rekening'])
             ->where('status', 'menunggu_verifikasi')
             ->orderBy('created_at')
-            ->limit(5)
+            ->limit(4)
             ->get();
         $reservasiTerbaru = Reservasi::with(['pengguna', 'kamar.tipeKamar'])
             ->orderByDesc('created_at')
-            ->limit(5)
+            ->limit(4)
             ->get();
 
-        return view('admin.dashboard', compact('ringkasan', 'reservasiHariIni', 'antreanVerifikasi', 'reservasiTerbaru'));
+        return view('admin.dashboard', compact(
+            'ringkasan', 'reservasiHariIni', 'reservasiKemarin', 'selisihKemarin', 'kamarTersedia',
+            'targetBulanan', 'persenTarget', 'grafik', 'grafikMax', 'rataRataBulanan', 'rentangGrafik',
+            'statusCount', 'totalReservasi', 'antreanVerifikasi', 'reservasiTerbaru'
+        ));
     }
-
     // Layar A2: Verifikasi Pembayaran Manual (F-10, F-11, NF-14)
     public function verifikasiIndex(Request $request)
     {

@@ -20,6 +20,11 @@ class RoomController extends Controller
         $layanan = LayananTambahan::where('aktif', 1)->limit(3)->get();
         return view('user.beranda', compact('tipeKamar', 'layanan'));
     }
+      public function layanan()
+    {
+        $layanan = LayananTambahan::where('aktif', 1)->orderBy('jenis')->get();
+        return view('user.layanan', compact('layanan'));
+    }
 
     // Proses 2.3 & Layar U4: Cari Kamar Tersedia
     public function search(Request $request)

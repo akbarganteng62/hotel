@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Route;
 // Public & User Routes (U1 - U5)
 Route::get('/', [RoomController::class, 'beranda'])->name('user.beranda');
 Route::get('/kamar/cari', [RoomController::class, 'search'])->name('user.cari_kamar');
+Route::get('/layanan', [RoomController::class, 'layanan'])->name('user.layanan');
 Route::get('/kamar/{id}', [RoomController::class, 'show'])->name('user.detail_kamar');
 
 // Autentikasi (U2, U3)

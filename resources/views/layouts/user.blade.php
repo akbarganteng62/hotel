@@ -27,7 +27,7 @@
             <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
                 <a href="{{ route('user.beranda') }}" class="{{ request()->routeIs('user.beranda') ? 'text-nusantara font-semibold border-b-2 border-nusantara pb-1' : 'text-slate-600 hover:text-nusantara' }}">Beranda</a>
                 <a href="{{ route('user.cari_kamar') }}" class="{{ request()->routeIs('user.cari_kamar') ? 'text-nusantara font-semibold border-b-2 border-nusantara pb-1' : 'text-slate-600 hover:text-nusantara' }}">Kamar</a>
-                <a href="{{ route('user.beranda') }}#layanan" class="text-slate-600 hover:text-nusantara">Layanan</a>
+                <a href="{{ route('user.layanan') }}" class="{{ request()->routeIs('user.layanan') ? 'text-nusantara font-semibold border-b-2 border-nusantara pb-1' : 'text-slate-600 hover:text-nusantara' }}">Layanan</a>
                 @auth
                     <a href="{{ route('user.riwayat') }}" class="{{ request()->routeIs('user.riwayat') ? 'text-nusantara font-semibold border-b-2 border-nusantara pb-1' : 'text-slate-600 hover:text-nusantara' }}">Riwayat Reservasi</a>
                 @endauth
