@@ -4,12 +4,15 @@
 @section('content')
 <!-- Hero Section + Search Widget (Layar U1) -->
 <section class="relative text-white py-20 bg-cover bg-center"
-         style="background-image: url('{{ asset('images/hero.png') }}');">
-    <div class="absolute inset-0 bg-black/15"></div>
+         style="background-image: url('{{ asset('images/hr.jpeg') }}');">
+    <!-- Overlay gelap lembut di atas + gradasi memudar ke putih di bagian bawah -->
+    <div class="absolute inset-0 pointer-events-none"
+         style="background: linear-gradient(to bottom, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.15) 55%, rgba(255, 255, 255, 0.55) 82%, rgba(255, 255, 255, 0.95) 100%);"></div>
+
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <span class="text-xs uppercase tracking-widest text-amber-300 font-semibold">★ Keramahan Autentik Indonesia</span>
-        <h1 class="font-serif-display text-4xl md:text-5xl font-bold mt-3 mb-4">Menginap Nyaman di Hotel Nusantara</h1>
-        <p class="text-emerald-100 max-w-2xl mx-auto text-sm md:text-base">Pengalaman menginap penuh keramahan Nusantara di jantung kota dengan fasilitas terbaik dan pelayanan istimewa.</p>
+        <h1 class="font-serif-display text-4xl md:text-5xl font-bold mt-3 mb-4 drop-shadow-sm">Menginap Nyaman di Hotel Nusantara</h1>
+        <p class="text-emerald-100 max-w-2xl mx-auto text-sm md:text-base drop-shadow-sm">Pengalaman menginap penuh keramahan Nusantara di jantung kota dengan fasilitas terbaik dan pelayanan istimewa.</p>
 
         <!-- Search Bar Box -->
         <form action="{{ route('user.cari_kamar') }}" method="GET" class="mt-10 bg-white text-slate-800 p-4 rounded-2xl shadow-xl max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-4 text-left">

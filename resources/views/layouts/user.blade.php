@@ -17,41 +17,92 @@
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
-    <!-- Navbar Header -->
+       <!-- Navbar Header -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <a href="{{ route('user.beranda') }}" class="font-serif-display text-2xl font-bold text-nusantara tracking-tight">
                 Hotel Nusantara
             </a>
 
+            <!-- Menu desktop -->
             <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
                 <a href="{{ route('user.beranda') }}" class="{{ request()->routeIs('user.beranda') ? 'text-nusantara font-semibold border-b-2 border-nusantara pb-1' : 'text-slate-600 hover:text-nusantara' }}">Beranda</a>
                 <a href="{{ route('user.cari_kamar') }}" class="{{ request()->routeIs('user.cari_kamar') ? 'text-nusantara font-semibold border-b-2 border-nusantara pb-1' : 'text-slate-600 hover:text-nusantara' }}">Kamar</a>
-                <a href="{{ route('user.layanan') }}" class="{{ request()->routeIs('user.layanan') ? 'text-nusantara font-semibold border-b-2 border-nusantara pb-1' : 'text-slate-600 hover:text-nusantara' }}">Layanan</a>
+                <a href="{{ Route::has('user.layanan') ? route('user.layanan') : route('user.beranda') . '#layanan' }}" class="{{ request()->routeIs('user.layanan') ? 'text-nusantara font-semibold border-b-2 border-nusantara pb-1' : 'text-slate-600 hover:text-nusantara' }}">Layanan</a>
                 @auth
                     <a href="{{ route('user.riwayat') }}" class="{{ request()->routeIs('user.riwayat') ? 'text-nusantara font-semibold border-b-2 border-nusantara pb-1' : 'text-slate-600 hover:text-nusantara' }}">Riwayat Reservasi</a>
                 @endauth
             </nav>
 
             <div class="flex items-center space-x-3">
+                <!-- Tombol akun (desktop) -->
+                <div class="hidden md:flex items-center space-x-3">
+                    @guest
+                        <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-medium text-nusantara border border-slate-300 rounded-lg hover:bg-slate-50">Masuk</a>
+                        <a href="{{ route('register') }}" class="px-4 py-2 text-sm font-medium text-white bg-nusantara rounded-lg hover:opacity-95">Daftar</a>
+                    @else
+                        <a href="{{ route('user.profil') }}" class="flex items-center space-x-2 text-sm font-medium text-slate-700 hover:text-nusantara">
+                            <span class="w-8 h-8 rounded-full bg-nusantara text-white flex items-center justify-center font-bold text-xs">
+                                {{ strtoupper(substr(Auth::user()->nama, 0, 2)) }}
+                            </span>
+                            <span>{{ Auth::user()->nama }}</span>
+                        </a>
+                        <form action="{{ route('logout') }}" method="POST" class="inline">
+                            @csrf
+                            <button type="submit" class="px-3 py-1.5 text-xs font-medium text-rose-600 border border-rose-200 rounded-lg hover:bg-rose-50">Keluar</button>
+                        </form>
+                    @endguest
+                </div>
+
+                <!-- Tombol hamburger (HP) -->
+                <button type="button" id="btn-menu" aria-label="Buka menu" aria-expanded="false" aria-controls="menu-mobile"
+                        class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100">
+                    <svg id="ikon-buka" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg id="ikon-tutup" class="w-6 h-6 hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu mobile -->
+        <div id="menu-mobile" class="hidden md:hidden border-t border-slate-200 bg-white">
+            <nav class="px-4 py-3 space-y-1 text-sm font-medium">
+                <a href="{{ route('user.beranda') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('user.beranda') ? 'bg-emerald-50 text-nusantara font-semibold' : 'text-slate-700 hover:bg-slate-50' }}">Beranda</a>
+                <a href="{{ route('user.cari_kamar') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('user.cari_kamar') ? 'bg-emerald-50 text-nusantara font-semibold' : 'text-slate-700 hover:bg-slate-50' }}">Kamar</a>
+                <a href="{{ Route::has('user.layanan') ? route('user.layanan') : route('user.beranda') . '#layanan' }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('user.layanan') ? 'bg-emerald-50 text-nusantara font-semibold' : 'text-slate-700 hover:bg-slate-50' }}">Layanan</a>
+                @auth
+                    <a href="{{ route('user.riwayat') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('user.riwayat') ? 'bg-emerald-50 text-nusantara font-semibold' : 'text-slate-700 hover:bg-slate-50' }}">Riwayat Reservasi</a>
+                    <a href="{{ route('user.profil') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('user.profil') ? 'bg-emerald-50 text-nusantara font-semibold' : 'text-slate-700 hover:bg-slate-50' }}">Profil ({{ Auth::user()->nama }})</a>
+                @endauth
+            </nav>
+            <div class="px-4 pb-4 pt-2 border-t border-slate-100">
                 @guest
-                    <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-medium text-nusantara border border-slate-300 rounded-lg hover:bg-slate-50">Masuk</a>
-                    <a href="{{ route('register') }}" class="px-4 py-2 text-sm font-medium text-white bg-nusantara rounded-lg hover:opacity-95">Daftar</a>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="{{ route('login') }}" class="text-center px-4 py-2.5 text-sm font-medium text-nusantara border border-slate-300 rounded-lg">Masuk</a>
+                        <a href="{{ route('register') }}" class="text-center px-4 py-2.5 text-sm font-medium text-white bg-nusantara rounded-lg">Daftar</a>
+                    </div>
                 @else
-                    <a href="{{ route('user.profil') }}" class="flex items-center space-x-2 text-sm font-medium text-slate-700 hover:text-nusantara">
-                        <span class="w-8 h-8 rounded-full bg-nusantara text-white flex items-center justify-center font-bold text-xs">
-                            {{ strtoupper(substr(Auth::user()->nama, 0, 2)) }}
-                        </span>
-                        <span class="hidden sm:inline">{{ Auth::user()->nama }}</span>
-                    </a>
-                    <form action="{{ route('logout') }}" method="POST" class="inline">
+                    <form action="{{ route('logout') }}" method="POST">
                         @csrf
-                        <button type="submit" class="px-3 py-1.5 text-xs font-medium text-rose-600 border border-rose-200 rounded-lg hover:bg-rose-50">Keluar</button>
+                        <button type="submit" class="w-full px-4 py-2.5 text-sm font-medium text-rose-600 border border-rose-200 rounded-lg hover:bg-rose-50">Keluar</button>
                     </form>
                 @endguest
             </div>
         </div>
     </header>
+
+    <script>
+        (function () {
+            var tombol = document.getElementById('btn-menu');
+            var panel = document.getElementById('menu-mobile');
+            if (!tombol || !panel) return;
+            tombol.addEventListener('click', function () {
+                var buka = panel.classList.toggle('hidden') === false;
+                tombol.setAttribute('aria-expanded', buka ? 'true' : 'false');
+                document.getElementById('ikon-buka').classList.toggle('hidden', buka);
+                document.getElementById('ikon-tutup').classList.toggle('hidden', !buka);
+            });
+        })();
+    </script>
 
     <!-- Flash Alerts -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
